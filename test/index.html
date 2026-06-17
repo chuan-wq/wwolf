@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>大狗大狗</title>
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        height: 100vh;
+        overflow: hidden;  
+        background: #f5f5f5;
+    }
+    #btn {
+        position: fixed;
+        top: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 9999;     
+        padding: 15px 30px;
+        font-size: 22px;
+        background: #ff5722;
+        color: #fff;
+        border: none;
+        border-radius: 50px;
+        cursor: pointer;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    }
+    .dog {
+        position: absolute;  
+        pointer-events: none; 
+    }
+</style>
+</head>
+
+<body>
+
+<button id="btn" onclick="addDog()">内有恶犬，请勿点击</button>
+
+<script>
+function addDog() {
+    var img = document.createElement('img'); 
+    img.src = 'wolf.jpg';                  
+    img.className = 'dog';
+
+   
+    var size = 100 + Math.random() * 200;
+    img.style.width = size + 'px';
+
+   
+    var maxLeft = window.innerWidth - size;
+    var maxTop = window.innerHeight - size;
+    var left = Math.random() * maxLeft;
+    var top = Math.random() * maxTop;
+
+    img.style.left = left + 'px';
+    img.style.top = top + 'px';
+
+   
+    var rotate = (Math.random() - 0.5) * 60;
+    img.style.transform = 'rotate(' + rotate + 'deg)';
+
+    
+    document.body.appendChild(img);
+}
+</script>
+
+</body>
+</html>
